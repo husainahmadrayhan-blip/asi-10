@@ -1,0 +1,1 @@
+export default function Admin(){return <main className="shell section"><p className="eyebrow">PLATFORM ADMINISTRATION</p><h1>Platform overview.</h1><div className="grid">{["Customers","Catering managers","Packages","Bookings","Transactions","Categories"].map(x=><div className="card" key={x}><h3>{x}</h3><p className="muted">Admin management module</p></div>)}</div></main>}
