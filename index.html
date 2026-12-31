@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="Discover thoughtful digital products from independent creators on PixelMart.">
+  <title>PixelMart — Digital goods, made by creatives</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="announcement">A little more inspiration for your next big idea <span>✦</span> Explore the creator edit</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="PixelMart home"><span class="brand-mark">P</span>pixel<span>mart.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#explore">Explore</a><a href="#categories">Categories</a><a href="#creators">For creators</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn search-toggle" aria-label="Focus search">⌕</button>
+      <button class="cart-button" id="cart-open">Bag <span id="cart-count">0</span></button>
+      <a class="button button-dark header-cta" href="#creators">Start selling <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="explore">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE CREATIVE MARKETPLACE</div>
+        <h1>Good ideas<br>deserve <em>great</em><br>design.</h1>
+        <p>Discover beautiful digital resources made by independent creators. Tools to make your next idea happen.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#featured">Explore products <span>↗</span></a><a class="text-link" href="#creators">Meet the creators <span>→</span></a></div>
+        <div class="hero-proof"><div class="avatar-stack"><i>J</i><i>M</i><i>A</i><i>+</i></div><span><b>Made by creatives,</b><br>for creative minds.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Colorful abstract creative product collage">
+        <div class="art-note note-top">YOUR NEXT<br>BIG THING <span>✳</span></div>
+        <div class="art-card art-lilac"><span>STUDIO<br>COLLECTION</span><b>01</b></div>
+        <div class="art-card art-orange"><span>MAKE IT<br>MATTER.</span><b>✳</b></div>
+        <div class="art-card art-green"><span>Ideas into<br>action.</span><b>↗</b></div>
+        <div class="art-circle">CREATE<br>MORE<br><span>✦</span></div>
+        <div class="art-caption">A universe of useful things <span>↗</span></div>
+      </div>
+    </section>
+
+    <section class="category-strip" id="categories">
+      <div><span class="strip-kicker">FIND YOUR FLOW</span><h2>What are you<br>making today?</h2></div>
+      <button class="category-chip selected" data-category="All"><span>✳</span> All products</button>
+      <button class="category-chip" data-category="Templates"><span>▧</span> Templates</button>
+      <button class="category-chip" data-category="Graphics"><span>◈</span> Graphics</button>
+      <button class="category-chip" data-category="UI Kits"><span>⌘</span> UI kits</button>
+      <button class="category-chip" data-category="Fonts"><span>Aa</span> Fonts</button>
+    </section>
+
+    <section class="products-section" id="featured">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> THE GOOD STUFF</div><h2>Made to make<br><em>things happen.</em></h2></div>
+        <div class="product-tools"><label class="search-box"><span>⌕</span><input id="product-search" type="search" placeholder="Search products..." aria-label="Search products"></label><select id="sort-products" aria-label="Sort products"><option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></div>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <p class="empty-state" id="empty-state" hidden>No products found. Try another search or category.</p>
+      <div class="center"><button class="button button-outline" id="show-all">Explore all products <span>→</span></button></div>
+    </section>
+
+    <section class="creator-banner" id="creators">
+      <div class="creator-stamp">✳<br><small>MAKE<br>YOUR<br>MARK</small></div>
+      <div><div class="eyebrow light"><span class="eyebrow-line"></span> YOUR WORK BELONGS HERE</div><h2>Make it once.<br><em>Share it everywhere.</em></h2><p>Turn your skills and creativity into products people love. Your next chapter starts with one upload.</p><a class="button button-light" href="mailto:hello@pixelmart.example?subject=Become%20a%20PixelMart%20creator">Become a creator <span>↗</span></a></div>
+      <div class="creator-decoration">CREATE<br>WITHOUT<br>LIMITS<span>✳</span></div>
+    </section>
+
+    <section class="benefits">
+      <div><span>01 / DISCOVER</span><h3>Find your next favorite</h3><p>Thoughtful resources for the work you want to make.</p></div>
+      <div><span>02 / SUPPORT</span><h3>Back independent talent</h3><p>Every purchase helps a creator keep creating.</p></div>
+      <div><span>03 / DOWNLOAD</span><h3>Get straight to making</h3><p>Digital products, ready when inspiration strikes.</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">P</span>pixel<span>mart.</span></a><p>Good things are made together.</p><span>© 2026 PixelMart. Demo marketplace.</span></footer>
+
+  <div class="cart-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-panel" id="cart-panel" aria-label="Shopping bag" aria-hidden="true">
+    <div class="cart-head"><div><span class="strip-kicker">YOUR PICKS</span><h2>Your bag <span id="cart-heading-count">(0)</span></h2></div><button class="close-cart" id="cart-close" aria-label="Close bag">×</button></div>
+    <div class="cart-items" id="cart-items"><p class="cart-empty">Your bag is taking a little breather. Add something lovely.</p></div>
+    <div class="cart-foot"><div><span>Subtotal</span><b id="cart-subtotal">$0.00</b></div><button class="button button-dark checkout-button" id="checkout-button">Continue to checkout <span>↗</span></button><small>Demo only — checkout is not connected.</small></div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
