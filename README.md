@@ -1,53 +1,36 @@
 # CaterPro — Catering Service Management Platform
 
-CaterPro is a catering discovery and event-booking platform concept connecting customers with catering businesses. This repository currently contains the responsive frontend prototype and an API starter; production authentication, MongoDB persistence, payment verification and AI provider integration must be configured before real transactions.
+CaterPro is a catering discovery and event-booking platform concept connecting customers with catering businesses. The repository includes a Next.js App Router frontend scaffold, an Express/MongoDB API starter, role-aware dashboard shells, booking workflow foundations and a grounded AI assistant endpoint.
 
 ## Live URL
-- Configure after deployment: `https://<your-vercel-domain>`
+Not deployed yet. Configure the Vercel project after the required production environment variables and API hosting are available.
 
-## Key features in the current frontend
-- Catering package discovery with category, text and price filters
-- Package detail view and booking request form
-- Customer / catering manager / admin dashboard preview
-- Booking status and pay-after-completion UI flow
-- CaterPro Assistant demo interface (not connected to an AI provider)
-- Responsive navigation, loading/empty states and accessible form labels
+## Key features scaffolded
+- Responsive CaterPro landing, about, contact, package, login and registration pages
+- Package search/filter UI and package detail/booking form foundations
+- Customer, manager and admin dashboard entry screens
+- BetterAuth email/password and Google provider configuration
+- BetterAuth JWT/JWKS verification middleware for Express
+- MongoDB package CRUD, booking lifecycle, role checks and analytics aggregation
+- Pay-after-completion payment eligibility guard
+- Gemini assistant endpoint grounded in published package data
+- Input validation, CORS allowlist, Helmet and API rate limiting
 
-## Planned production stack
-- Frontend: Next.js App Router, TypeScript, Tailwind CSS, Motion
-- Authentication: BetterAuth, MongoDB adapter, JWT plugin
-- API: Express.js, MongoDB aggregation pipelines
-- Payment: SSLCommerz or Stripe, with server-side verification
-- AI: Gemini API called only from the backend
+## Tech stack
+Next.js App Router, React, TypeScript, BetterAuth, MongoDB, Express, Zod, jose and Gemini API.
 
-## Run the current frontend
-Open `index.html` in a browser or run:
-```bash
-npx serve .
-``
-
-## API starter
-```bash
-cd server
-cp .env.example .env
-npm install
-npm run dev
-``
-The API starter validates inputs and exposes health/package endpoints. Configure MongoDB and authentication before enabling protected production workflows.
+## Local setup
+1. Copy root `.env.example` to `.env.local` and set credentials.
+2. Copy `server/.env.example` to `server/.env`.
+3. Install dependencies with `npm install` in the root and `npm install` in `server/`.
+4. Start the Next.js frontend using `npm run dev`.
+5. Start the Express API using `npm run api:dev`.
 
 ## Environment variables
-See `server/.env.example`. Never commit real database credentials, JWT secrets, payment keys or AI API keys.
+See root and server `.env.example` files. Never commit real MongoDB credentials, BetterAuth secrets, Google credentials, Gemini keys or payment gateway secrets.
 
-## Security and payment notes
-- Customers cannot choose their own privileged role.
-- Booking totals must be calculated from the database package price and guest count.
-- Payment is enabled only after a manager marks an event Completed.
-- The server must verify gateway callbacks before changing a booking to Paid.
-- The current repository prototype does not process real payments or store real bookings.
+## Important implementation status
+This is a development scaffold, not a production-complete submission. BetterAuth/JWKS issuer and audience settings must be verified against the deployed BetterAuth JWT plugin. The Express API needs its own production host and the frontend needs an API base/rewrite configuration. SSLCommerz session creation and callback validation are intentionally not enabled: the payment route returns a safe not-configured response until gateway verification is implemented. AI requires a Gemini key. Role-protected manager/admin UI pages are shells; production authorization must be enforced on every API and page. Add tests and complete deployment verification before submission.
 
-## npm packages (API starter)
-`express`, `cors`, `dotenv`, `mongodb`, `helmet`, `express-rate-limit`, `zod`, `jsonwebtoken`.
-
-## Project structure
-- `index.html`, `styles.css`, `app.js`: responsive frontend prototype
-- `server/`: Express API starter and environment template
+## API starter packages
+Express, CORS, dotenv, MongoDB, Helmet, express-rate-limit, Zod and jose.
