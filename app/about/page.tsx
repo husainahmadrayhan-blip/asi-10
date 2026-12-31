@@ -1,0 +1,1 @@
+export default function About(){return <main className="shell section"><p className="eyebrow">OUR PURPOSE</p><h1>More time for<br/>the moments that matter.</h1><p className="muted">CaterPro brings customers and professional catering businesses together with clear packages, organized event requests and simple booking management.</p></main>}
