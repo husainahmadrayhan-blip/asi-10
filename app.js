@@ -24,6 +24,7 @@ function showPackage(p){
  $("#modal-title").innerHTML=p.name;
  $("#modal-desc").innerHTML=`<b>৳${p.price.toLocaleString("en-BD")} / person</b> · Minimum ${p.min} guests<br><br>${p.desc}<br><br><b>Included menu</b><br>${p.items.join(" · ")}`;
  $("#auth-form").innerHTML=`<label>Your name<input name="name" placeholder="Full name" required></label><label>Email<input name="email" type="email" placeholder="you@example.com" required></label><label>Event date<input name="date" type="date" required></label><label>Event location<input name="location" placeholder="Venue / area" required></label><label>Number of guests<input name="guests" type="number" min="${p.min}" value="${p.min}" required></label><label>Special requirements<input name="notes" placeholder="Dietary needs, preferences..."></label><div class="booking-estimate">Estimated total <strong id="booking-total">৳${(p.price*p.min).toLocaleString("en-BD")}</strong><small>Calculated from package price × guest count. Final amount must be recalculated by the server.</small></div><button class="btn btn-primary" type="submit">Send booking request ↗</button>`;
+ $("#auth-form").addEventListener("submit",e=>{e.preventDefault();toast("Booking request demo submitted. Connect the API to save it.");selectedPackage=null;closeModal()});
  $("#modal-backdrop").classList.add("open");
  const guests=$("#auth-form [name=guests]");guests.addEventListener("input",()=>$("#booking-total").textContent="৳"+(p.price*Math.max(0,Number(guests.value)||0)).toLocaleString("en-BD"));
 }
