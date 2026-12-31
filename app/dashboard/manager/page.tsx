@@ -1,0 +1,1 @@
+export default function Manager(){return <main className="shell section"><p className="eyebrow">PARTNER WORKSPACE</p><h1>Manage your service.</h1><div className="grid">{["Packages","Booking requests","Events","Payments","Business profile"].map(x=><div className="card" key={x}><h3>{x}</h3><p className="muted">Manager workspace module</p></div>)}</div></main>}
