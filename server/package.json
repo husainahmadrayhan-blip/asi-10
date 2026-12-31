@@ -4,8 +4,13 @@
   "private": true,
   "description": "Express and MongoDB API starter for CaterPro",
   "main": "index.js",
-  "scripts": { "start": "node index.js", "dev": "node --watch index.js" },
-  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
@@ -13,6 +18,7 @@
     "express-rate-limit": "^7.5.0",
     "helmet": "^8.0.0",
     "mongodb": "^6.12.0",
-    "zod": "^3.24.1"
+    "zod": "^3.24.1",
+    "jose": "^5.9.6"
   }
 }
