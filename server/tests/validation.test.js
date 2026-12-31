@@ -1,0 +1,10 @@
+const {bookingSchema,packageSchema}=require("../validation");
+const assert=require("node:assert/strict");
+const validBooking={packageId:"507f1f77bcf86cd799439011",eventDate:"2030-01-01",location:"Dhaka",guestCount:50};
+assert.equal(bookingSchema.safeParse(validBooking).success,true);
+assert.equal(bookingSchema.safeParse({...validBooking,guestCount:0}).success,false);
+assert.equal(bookingSchema.safeParse({...validBooking,location:""}).success,false);
+const validPackage={name:"Wedding Feast",description:"A generous menu for a special wedding celebration.",category:"Wedding",pricePerPerson:950,minimumGuests:50,menuItems:[{name:"Chicken roast",category:"Main Course"}]};
+assert.equal(packageSchema.safeParse(validPackage).success,true);
+assert.equal(packageSchema.safeParse({...validPackage,pricePerPerson:-1}).success,false);
+console.log("CaterPro validation tests passed");
