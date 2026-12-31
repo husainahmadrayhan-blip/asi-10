@@ -1,85 +1,42 @@
-const products = [
-  {id:1,name:"The Editorial Kit",category:"Templates",type:"template",price:24,creator:"Studio North",rating:"4.9",symbol:"THE ART<br>OF LESS",tag:"BESTSELLER"},
-  {id:2,name:"Shape Study Vol. 01",category:"Graphics",type:"graphics",price:12,creator:"Mila Works",rating:"4.8",symbol:"✳",tag:"NEW"},
-  {id:3,name:"Flow UI Library",category:"UI Kits",type:"ui",price:32,creator:"Forma Studio",rating:"5.0",symbol:"",tag:"POPULAR"},
-  {id:4,name:"Sunday Serif Family",category:"Fonts",type:"font",price:18,creator:"Type Sunday",rating:"4.9",symbol:"Ag",tag:""},
-  {id:5,name:"Brand Starter Pack",category:"Templates",type:"template",price:29,creator:"Good Habit",rating:"4.7",symbol:"MAKE<br>IT YOURS",tag:"CREATOR PICK"},
-  {id:6,name:"Abstract Objects",category:"Graphics",type:"graphics",price:9,creator:"Mila Works",rating:"4.8",symbol:"◉",tag:""},
-  {id:7,name:"Launch Page Blocks",category:"UI Kits",type:"ui",price:21,creator:"Forma Studio",rating:"4.9",symbol:"",tag:""},
-  {id:8,name:"Developer Notes",category:"Templates",type:"code",price:15,creator:"Pixel Practice",rating:"4.8",symbol:"{ }",tag:""}
+const packages=[
+{id:1,name:"The Garden Wedding",category:"Wedding",price:1450,min:100,rating:"4.9",tag:"MOST LOVED",image:"https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",desc:"A graceful celebration menu with elegant starters, rich mains and delicate desserts.",items:["Welcome mocktail","Garden salad","Chicken roast","Beef tehari","Seasonal vegetables","Dessert selection"]},
+{id:2,name:"Boardroom & Beyond",category:"Corporate",price:950,min:30,rating:"4.8",tag:"BUSINESS PICK",image:"https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80",desc:"A polished, satisfying spread for meetings, launches and company gatherings.",items:["Fresh juice","Mini sandwiches","Grilled chicken","Vegetable rice","Tea & coffee"]},
+{id:3,name:"The Birthday Table",category:"Birthday",price:780,min:25,rating:"4.9",tag:"FAN FAVORITE",image:"https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=900&q=80",desc:"A colorful party menu made for sharing, celebrating and second helpings.",items:["Party snacks","Crispy chicken","Pasta","Fried rice","Birthday dessert"]},
+{id:4,name:"Family Feast",category:"Family",price:620,min:20,rating:"4.7",tag:"GREAT VALUE",image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80",desc:"Comforting favorites and generous portions for the people closest to you.",items:["Seasonal salad","Chicken curry","Beef bhuna","Rice & breads","Sweet treats"]},
+{id:5,name:"Outdoor BBQ Social",category:"Outdoor",price:1250,min:40,rating:"4.8",tag:"OUTDOOR PICK",image:"https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=900&q=80",desc:"A relaxed open-air grill experience with smoky favorites and fresh sides.",items:["BBQ chicken","Grilled kebabs","Corn & vegetables","Fresh breads","Lemon cooler"]},
+{id:6,name:"The Reception Classic",category:"Wedding",price:1150,min:80,rating:"4.8",tag:"CLASSIC",image:"https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=80",desc:"A crowd-pleasing reception menu with familiar favorites and thoughtful service.",items:["Borhani","Chicken roast","Beef rezala","Polao","Firni"]}
 ];
-let activeCategory = "All";
-let cart = [];
-const grid = document.querySelector("#product-grid");
-const search = document.querySelector("#product-search");
-const sort = document.querySelector("#sort-products");
-const money = n => "$" + n.toFixed(2);
-
-function renderProducts(){
-  const query = search.value.trim().toLowerCase();
-  let list = products.filter(p => (activeCategory === "All" || p.category === activeCategory) && (p.name.toLowerCase().includes(query) || p.creator.toLowerCase().includes(query) || p.category.toLowerCase().includes(query)));
-  if(sort.value === "low") list.sort((a,b)=>a.price-b.price);
-  if(sort.value === "high") list.sort((a,b)=>b.price-a.price);
-  grid.innerHTML = list.map(p => `<article class="product-card">
-    <div class="product-image" style="background:${p.type==="template"?"#e9e2d7":p.type==="graphics"?"#ded7f0":p.type==="ui"?"#dce8dc":p.type==="font"?"#f0ddd4":"#d8dedb"}">
-      ${p.tag?`<span class="tag">${p.tag}</span>`:""}
-      <button class="heart" aria-label="Save ${p.name}" data-heart="${p.id}">♡</button>
-      <div class="visual type-${p.type}">${p.type==="ui"?"<i></i><i></i><i></i><i></i>":p.symbol}</div>
-    </div>
-    <div class="product-meta"><h3>${p.name}</h3><span class="price">${money(p.price)}</span></div>
-    <div class="product-sub"><span>${p.creator}</span><span class="rating">★ ${p.rating}</span></div>
-    <button class="add-button" data-add="${p.id}">＋ Add to bag</button>
-  </article>`).join("");
-  document.querySelector("#empty-state").hidden = list.length !== 0;
+const $=s=>document.querySelector(s);
+let selectedPackage=null;
+let authMode="login";
+function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2300)}
+function renderPackages(){
+ const q=$("#search").value.trim().toLowerCase(),cat=$("#category-filter").value,price=$("#price-filter").value,sort=$("#sort-filter").value;
+ let list=packages.filter(p=>(cat==="All"||p.category===cat)&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q))&&(price==="all"||(price==="low"&&p.price<700)||(price==="mid"&&p.price>=700&&p.price<=1200)||(price==="high"&&p.price>1200)));
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ $("#result-count").textContent="Showing "+list.length+" catering package"+(list.length===1?"":"s");
+ $("#package-grid").innerHTML=list.length?list.map(p=>`<article class="package-card"><div class="package-photo"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="package-badge">${p.tag}</span></div><div class="package-body"><div class="package-top"><h3>${p.name}</h3><div class="package-price">৳${p.price.toLocaleString("en-BD")}<small>per person</small></div></div><p>${p.desc}</p><div class="package-meta"><span>✦ ${p.rating} · ${p.category}</span><span>From <b>${p.min} guests</b></span></div><button class="package-action" data-package="${p.id}">Explore package <span>↗</span></button></div></article>`).join(""):'<p class="empty-state">No packages match those filters. Try clearing your search.</p>';
 }
-function renderCart(){
-  document.querySelector("#cart-count").textContent = cart.reduce((n,x)=>n+x.qty,0);
-  document.querySelector("#cart-heading-count").textContent = "(" + cart.reduce((n,x)=>n+x.qty,0) + ")";
-  document.querySelector("#cart-subtotal").textContent = money(cart.reduce((n,x)=>n+x.price*x.qty,0));
-  document.querySelector("#cart-items").innerHTML = cart.length ? cart.map(item=>`<div class="cart-row">
-    <div class="cart-thumb" style="background:#e5e4d9">${item.type==="font"?"Aa":item.type==="graphics"?"✳":item.type==="code"?"{ }":"▧"}</div>
-    <div><h4>${item.name}</h4><small>${money(item.price)} · Qty ${item.qty}</small></div>
-    <button class="remove-item" data-remove="${item.id}">Remove</button>
-  </div>`).join("") : '<p class="cart-empty">Your bag is taking a little breather. Add something lovely.</p>';
+function openModal(mode){authMode=mode;$("#modal-title").innerHTML=mode==="register"?"Join the<br><em>CaterPro table.</em>":"Welcome to<br><em>CaterPro.</em>";$("#modal-desc").textContent=mode==="register"?"Create an account to explore and request catering bookings.":"Sign in to continue to your CaterPro dashboard.";$("#auth-submit").textContent=mode==="register"?"Create account ↗":"Log in ↗";$("#auth-form label:first-child").style.display=mode==="register"?"grid":"none";$("#modal-backdrop").classList.add("open")}
+function closeModal(){$("#modal-backdrop").classList.remove("open")}
+function showPackage(p){
+ selectedPackage=p;
+ $("#modal-title").innerHTML=p.name;
+ $("#modal-desc").innerHTML=`<b>৳${p.price.toLocaleString("en-BD")} / person</b> · Minimum ${p.min} guests<br><br>${p.desc}<br><br><b>Included menu</b><br>${p.items.join(" · ")}`;
+ $("#auth-form").innerHTML=`<label>Your name<input name="name" placeholder="Full name" required></label><label>Email<input name="email" type="email" placeholder="you@example.com" required></label><label>Event date<input name="date" type="date" required></label><label>Event location<input name="location" placeholder="Venue / area" required></label><label>Number of guests<input name="guests" type="number" min="${p.min}" value="${p.min}" required></label><label>Special requirements<input name="notes" placeholder="Dietary needs, preferences..."></label><div class="booking-estimate">Estimated total <strong id="booking-total">৳${(p.price*p.min).toLocaleString("en-BD")}</strong><small>Calculated from package price × guest count. Final amount must be recalculated by the server.</small></div><button class="btn btn-primary" type="submit">Send booking request ↗</button>`;
+ $("#modal-backdrop").classList.add("open");
+ const guests=$("#auth-form [name=guests]");guests.addEventListener("input",()=>$("#booking-total").textContent="৳"+(p.price*Math.max(0,Number(guests.value)||0)).toLocaleString("en-BD"));
 }
-function toast(message){
-  const el=document.querySelector("#toast");el.textContent=message;el.classList.add("show");
-  clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),1900);
-}
-function openCart(){
-  document.querySelector("#cart-panel").classList.add("open");
-  document.querySelector("#cart-backdrop").classList.add("open");
-  document.querySelector("#cart-panel").setAttribute("aria-hidden","false");
-}
-function closeCart(){
-  document.querySelector("#cart-panel").classList.remove("open");
-  document.querySelector("#cart-backdrop").classList.remove("open");
-  document.querySelector("#cart-panel").setAttribute("aria-hidden","true");
-}
-grid.addEventListener("click",e=>{
-  const add=e.target.closest("[data-add]");
-  const heart=e.target.closest("[data-heart]");
-  if(add){const p=products.find(x=>x.id===Number(add.dataset.add));const found=cart.find(x=>x.id===p.id);found?found.qty++:cart.push({...p,qty:1});renderCart();toast(p.name+" added to your bag");}
-  if(heart){heart.textContent=heart.textContent==="♡"?"♥":"♡";heart.style.color=heart.textContent==="♥"?"#e05d4a":"";}
-});
-document.querySelector("#cart-items").addEventListener("click",e=>{
-  const btn=e.target.closest("[data-remove]");if(!btn)return;
-  cart=cart.filter(x=>x.id!==Number(btn.dataset.remove));renderCart();
-});
-document.querySelectorAll(".category-chip").forEach(btn=>btn.addEventListener("click",()=>{
-  activeCategory=btn.dataset.category;
-  document.querySelectorAll(".category-chip").forEach(x=>x.classList.toggle("selected",x===btn));
-  renderProducts();
-}));
-search.addEventListener("input",renderProducts);
-sort.addEventListener("change",renderProducts);
-document.querySelector("#cart-open").addEventListener("click",openCart);
-document.querySelector("#cart-close").addEventListener("click",closeCart);
-document.querySelector("#cart-backdrop").addEventListener("click",closeCart);
-document.querySelector("#show-all").addEventListener("click",()=>{
-  activeCategory="All";search.value="";document.querySelectorAll(".category-chip").forEach(x=>x.classList.toggle("selected",x.dataset.category==="All"));renderProducts();
-});
-document.querySelector(".search-toggle").addEventListener("click",()=>{search.focus();document.querySelector("#featured").scrollIntoView({behavior:"smooth"});});
-document.querySelector("#checkout-button").addEventListener("click",()=>toast("Checkout will be available after backend integration."));
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart();});
-renderProducts();renderCart();
+$("#package-grid").addEventListener("click",e=>{const b=e.target.closest("[data-package]");if(b)showPackage(packages.find(p=>p.id===Number(b.dataset.package)))});
+["#search","#category-filter","#price-filter","#sort-filter"].forEach(s=>$(s).addEventListener(s==="#search"?"input":"change",renderPackages));
+$("#clear-filters").addEventListener("click",()=>{$("#search").value="";$("#category-filter").value="All";$("#price-filter").value="all";$("#sort-filter").value="featured";renderPackages()});
+$("#view-all").addEventListener("click",()=>{$("#clear-filters").click();$("#packages").scrollIntoView({behavior:"smooth"})});
+document.querySelectorAll("[data-occasion]").forEach(b=>b.addEventListener("click",()=>{$("#category-filter").value=b.dataset.occasion;renderPackages();$("#packages").scrollIntoView({behavior:"smooth"})}));
+$("#login-open").addEventListener("click",()=>openModal("login"));$("#register-open").addEventListener("click",()=>openModal("register"));$("#partner-open").addEventListener("click",()=>openModal("register"));$("#profile-open").addEventListener("click",()=>toast("Dashboard preview requires authentication integration."));$("#modal-close").addEventListener("click",closeModal);$("#modal-backdrop").addEventListener("click",e=>{if(e.target.id==="modal-backdrop")closeModal()});
+$("#auth-form").addEventListener("submit",e=>{e.preventDefault();if(selectedPackage){const data=new FormData(e.target);const guests=Number(data.get("guests"));if(guests<selectedPackage.min){toast("This package requires at least "+selectedPackage.min+" guests.");return}toast("Booking request demo submitted. Connect the API to save it.");selectedPackage=null;closeModal();return}toast(authMode==="register"?"Registration UI ready for BetterAuth integration.":"Login UI ready for BetterAuth integration.");closeModal()});
+$("#chat-form").addEventListener("submit",e=>{e.preventDefault();const input=$("#chat-input"),message=input.value.trim();if(!message)return;const area=$("#chat-messages");area.insertAdjacentHTML("beforeend",'<div class="bubble user"></div>');area.lastElementChild.textContent=message;input.value="";const reply=document.createElement("div");reply.className="bubble bot";reply.textContent="Thanks for sharing! I can help you compare packages. Browse the available options above and check the per-person price and minimum guest count. This demo assistant is not connected to live package data or an AI model yet.";area.appendChild(reply);area.scrollTop=area.scrollHeight});
+$("#newsletter").addEventListener("submit",e=>{e.preventDefault();toast("Thanks for your interest! Newsletter signup is a UI demo.");e.target.reset()});
+$("#menu-toggle").addEventListener("click",()=>$("#nav-links").classList.toggle("open"));
+document.querySelectorAll("#nav-links a").forEach(a=>a.addEventListener("click",()=>$("#nav-links").classList.remove("open")));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+renderPackages();
