@@ -1,0 +1,2 @@
+import {PackageGrid} from "@/components/package-grid";
+export default function Packages(){return <main className="shell section"><p className="eyebrow">THE CATERPRO COLLECTION</p><h1>Explore catering.</h1><p className="muted">Browse packages published by our catering partners.</p><PackageGrid/></main>}
